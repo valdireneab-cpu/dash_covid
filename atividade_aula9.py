@@ -10,6 +10,7 @@ pd.read_csv('/content/WHO_time_series.csv')
 
 df.head()
 
+df['Date_reported'] = pd.to_datetime(df['Date_reported'])
 
 fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases',
                color = 'Country', title = 'Dados de Covid-19 no mundo - OMS')
