@@ -10,8 +10,11 @@ pd.read_csv('/content/WHO_time_series.csv')
 
 df.head()
 
+
 fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases',
-               color = 'Country', title = 'Dados de Covid-19 no mundo - Segundo a OMS')
+               color = 'Country', title = 'Dados de Covid-19 no mundo - OMS')
 fig1.update_layout(xaxis_title='Data', yaxis_title='Número de Casos Acumulados',
                    title_font_size=30)
 fig1.show()
+
+st.plotly_chart(fig1, use_container_width=True)
